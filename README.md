@@ -107,20 +107,6 @@ consumer-group protocol are documented in the module docstrings of
 
 ## Requirements
 
-Python 3.8+. No third-party dependencies.
+Python 3.8+
 
-## What's intentionally not built
 
-This is a study project, not a production system. The deliberate omissions:
-
-- **Controller fault tolerance.** The controller broker is bootstrapped as a
-  fixed node; if it dies, the cluster halts. Real Kafka used ZooKeeper and now
-  uses KRaft (Raft consensus) for this. A drop-in extension would use a
-  bully-style or Raft-based election among the remaining brokers.
-- **Log compaction and tiered storage.** Logs grow forever; no segment
-  rolling or retention sweep.
-- **Exactly-once semantics.** Producers are not idempotent (no producerId +
-  sequence number); there is no transactional commit protocol. The system
-  delivers at-least-once.
-- **Zero-copy reads.** FETCH copies through Python user space rather than
-  using `sendfile(2)`.
